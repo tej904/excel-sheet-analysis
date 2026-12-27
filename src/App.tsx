@@ -20,7 +20,7 @@ const demo: RowData[] = [
  {Month:'Jul',Revenue:27800,Orders:204,Region:'East',Category:'Fashion'},
  {Month:'Aug',Revenue:35400,Orders:255,Region:'West',Category:'Home'}
 ];
-const number = (v: unknown) => v !== null && v !== '' && Number.isFinite(Number(v));
+const number = (v: unknown) => typeof v === 'number' ? Number.isFinite(v) : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v));
 const fmt = (v: number) => new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(v);
 function App() {
  const [rows,setRows]=useState<RowData[]>([]);
@@ -40,15 +40,15 @@ function App() {
  const columns=useMemo(()=>Object.keys(data[0]||{}),[data]);
  const numeric=useMemo(()=>columns.filter(c=>data.some(r=>number(r[c]))),[columns,data]);
  const categorical=useMemo(()=>columns.filter(c=>!numeric.includes(c)),[columns,numeric]);
- const x=xKey||categorical[0]||columns[0]||'';
- const y=yKey||numeric[0]||'';
+ const x=(columns.includes(xKey)?xKey:'')||categorical[0]||columns[0]||'';
+ const y=(numeric.includes(yKey)?yKey:'')||numeric[0]||'';
  const stats=useMemo(()=>{
-   const nums=numeric.map(key=>{const vals=data.map(r=>Number(r[key])).filter(Number.isFinite).sort((a,b)=>a-b);const sum=vals.reduce((a,b)=>a+b,0);return {key,count:vals.length,sum,avg:vals.length?sum/vals.length:0,median:vals.length?vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2:0,min:vals[0]??0,max:vals[vals.length-1]??0};});
+   const nums=numeric.map(key=>{const vals=data.map(r=>r[key]).filter(number).map(Number).sort((a,b)=>a-b);const sum=vals.reduce((a,b)=>a+b,0);return {key,count:vals.length,sum,avg:vals.length?sum/vals.length:0,median:vals.length?vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2:0,min:vals[0]??0,max:vals[vals.length-1]??0};});
    const missing=data.reduce((n,r)=>n+columns.filter(c=>r[c]===null||r[c]===undefined||r[c]==='').length,0);
    return {nums,missing};
  },[data,numeric,columns]);
- const chartData=useMemo(()=>data.slice(0,100).map(r=>({name:String(r[x]??'Unknown'),value:Number(r[y])||0})),[data,x,y]);
- const categoryCounts=useMemo(()=>{const m=new Map<string,number>();data.forEach(r=>{const k=String(r[x]??'Unknown');m.set(k,(m.get(k)||0)+(Number(r[y])||1));});return [...m].map(([name,value])=>({name,value})).slice(0,12);},[data,x,y]);
+ const chartData=useMemo(()=>data.slice(0,100).map(r=>({name:String(r[x]??'Unknown'),value:number(r[y])?Number(r[y]):0})),[data,x,y]);
+ const categoryCounts=useMemo(()=>{const m=new Map<string,number>();data.forEach(r=>{const k=String(r[x]??'Unknown');m.set(k,(m.get(k)??0)+1);});return [...m].map(([name,value])=>({name,value})).slice(0,12);},[data,x]);
  const isDemo=!rows.length;
  const filteredRows=useMemo(()=>{
   const query=search.trim().toLocaleLowerCase();
