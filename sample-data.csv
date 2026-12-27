@@ -1,0 +1,9 @@
+Month,Revenue,Orders,Region,Category
+Jan,18500,142,North,Electronics
+Feb,22300,168,South,Home
+Mar,19800,151,East,Electronics
+Apr,26700,193,West,Fashion
+May,29400,216,North,Home
+Jun,31200,231,South,Electronics
+Jul,27800,204,East,Fashion
+Aug,35400,255,West,Home
