@@ -1,45 +1,54 @@
 # Excel Sheet Analysis
 
-A responsive web application for analyzing Excel and CSV spreadsheets. Upload a file, review descriptive statistics, visualize data with interactive charts, and export reports.
+A client-side spreadsheet analytics application built with React, TypeScript and Vite. Import CSV or Excel files, inspect descriptive statistics, explore records, create charts and export reports.
 
 ## Features
-- Upload .xlsx, .xls, and .csv files using drag-and-drop or file picker.
-- Automatic numeric and categorical column detection.
-- Dataset overview: rows, columns, numeric columns, and missing cells.
-- Numeric statistics: count, average, median, minimum, and maximum.
-- Interactive bar, line, and pie charts.
-- Export analyzed data to Excel and CSV.
-- Generate a PDF summary report.
-- Built-in sample sales dataset.
-- Responsive interface.
+
+- Drag-and-drop or file-picker import for CSV, XLS and XLSX files.
+- Client-side parsing: spreadsheet contents are not uploaded to an application server.
+- File checks for supported extensions, empty files and a 10 MB upload limit.
+- Automatic numeric-column detection and descriptive statistics (count, mean, median, minimum and maximum).
+- Dataset overview including row/column counts and missing-cell count.
+- Data explorer with cross-column search, column sorting and pagination.
+- Interactive bar, line and pie charts.
+- Export source data to Excel and CSV, or generate a PDF summary.
+- Responsive layout and sample data for trying the app without a file.
 
 ## Tech stack
-- React + TypeScript
-- Vite
-- SheetJS (xlsx) and Papa Parse
-- Recharts
-- jsPDF
-- Lucide React
+
+- React 18 and TypeScript
+- Vite 6
+- SheetJS (xlsx) and Papa Parse for spreadsheet parsing
+- Recharts for visualizations
+- jsPDF and jspdf-autotable for PDF reports
+- Lucide React icons
 
 ## Run locally
-Requires Node.js 18+ and npm.
 
-    npm install
-    npm run dev
+Requires Node.js 18 or newer.
 
-Open the local URL shown by Vite (usually http://localhost:5173).
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (normally http://localhost:5173).
 
 ## Production build
-    npm run build
-    npm run preview
 
-## Privacy
-Spreadsheet files are parsed in the browser and are not sent to an application server by this demo. Avoid uploading confidential company data to public demos.
+```bash
+npm run build
+npm run preview
+```
 
-## Limitations
+## Data handling and limitations
+
+- Files are parsed in the browser; this demo has no backend and does not persist uploaded data.
 - Excel import currently reads the first worksheet only.
-- Very large workbooks may use significant browser memory.
-- Automated tests and multi-worksheet selection are not included yet.
+- Uploads are limited to 10 MB and 100,000 rows to reduce browser-memory issues. Actual capacity depends on the device and workbook complexity.
+- Do not use public demos with confidential or personally identifiable business data.
+- The project currently has no authentication, cloud storage or automated test suite. These are future improvements, not implemented features.
 
 ## Project note
-This is a portfolio reconstruction based on a screen recording, not the original company source code. Publish only if you have permission to share this reconstruction and have removed any proprietary company information.
+
+This is a portfolio reconstruction based on a screen recording, not the original company source code. Publish only if you have permission to share this reconstruction and have removed all proprietary company information.
